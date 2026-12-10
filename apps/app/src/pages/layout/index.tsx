@@ -16,14 +16,14 @@ export default function Layout() {
   })
 
   return (
-    <div className="flex flex-col">
+    <div className="flex h-dvh flex-col overflow-hidden">
       {!hidden && (
         <>
           <Navbar />
           <Separator />
         </>
       )}
-      <main className="flex-1 p-4">
+      <main className="min-h-0 flex-1 overflow-hidden p-4">
         <ErrorBoundary fallback={<InternalServerError />}>
           <Suspense fallback={null}>
             <Outlet />

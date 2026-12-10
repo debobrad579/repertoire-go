@@ -61,8 +61,8 @@ export function DesktopGameView() {
   }, [tab])
 
   return (
-    <div className="flex h-full gap-2">
-      <div className="w-[calc(100vh-7rem-1px)]">
+    <div className="flex h-full min-h-0 gap-2">
+      <div className="aspect-square h-full max-w-full shrink-0">
         <Chessboard
           fen={game.fen()}
           flipBoard={flipBoard}
@@ -89,7 +89,7 @@ export function DesktopGameView() {
           }
         />
       </div>
-      <div className="flex h-[calc(100vh-7rem-1px)] min-w-0 flex-1 flex-col gap-2">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-2">
         {flipBoard ? <WhiteClock /> : <BlackClock />}
         <NavigationButtons
           moveCount={moves.length}
