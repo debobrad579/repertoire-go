@@ -37,6 +37,7 @@ export type ChessGameProps = {
   clockType: ClockType
   gameButtons: ReactNode[]
   rated: boolean
+  showBadge: boolean
   chat?: ChatMessage[]
   onSendMessage?: (message: string) => void
   onMove?: (move: Move) => void
@@ -62,6 +63,7 @@ export const ChessGame = forwardRef<
     blackConnected?: boolean
     gameButtons?: ReactNode[]
     chat?: ChatMessage[]
+    showBadge?: boolean
   }
 >(function Game(
   {
@@ -74,6 +76,7 @@ export const ChessGame = forwardRef<
     blackConnected,
     chat,
     rated,
+    showBadge,
   },
   ref,
 ) {
@@ -114,6 +117,7 @@ export const ChessGame = forwardRef<
         chat,
         onSendMessage,
         rated: rated ?? false,
+        showBadge: showBadge ?? false,
       }}
     >
       {mobile ? <MobileGameView /> : <DesktopGameView />}

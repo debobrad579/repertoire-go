@@ -17,7 +17,7 @@ function GamePageContent() {
     assertGame,
   )
 
-  return <ChessGame gameData={data} />
+  return <ChessGame gameData={data} showBadge />
 }
 
 export default function GamePage() {

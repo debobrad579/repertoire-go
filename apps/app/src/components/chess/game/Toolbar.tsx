@@ -13,8 +13,15 @@ export function Toolbar({
   handleFlipBoard: () => void
   showChatButton?: boolean
 }) {
-  const { gameButtons, timeControl, rated, clockType, chat, onSendMessage } =
-    useChessGameContext()
+  const {
+    showBadge,
+    gameButtons,
+    timeControl,
+    rated,
+    clockType,
+    chat,
+    onSendMessage,
+  } = useChessGameContext()
 
   return (
     <div className="@container flex justify-between gap-2 overflow-hidden">
@@ -25,7 +32,7 @@ export function Toolbar({
         )}
         <FlipBoardButton handleFlipBoard={handleFlipBoard} />
         <CopyURLButton />
-        {clockType !== "no-clocks" && (
+        {showBadge && clockType !== "no-clocks" && (
           <Badge variant="secondary" className="hidden @sm:inline-flex">
             {formatTimeControl(timeControl)} • {rated ? "Rated" : "Casual"} •{" "}
             {timeControlType(timeControl)}

@@ -424,6 +424,7 @@ function LichessLiveGame({ gameID }: { gameID: string }) {
           })
         }}
         rated={rated}
+        showBadge
         gameButtons={[
           gameData.moves.length >= 2 && gameData.result === "*" && (
             <ResignButton

@@ -112,3 +112,124 @@ export type LichessBoardStreamEvent =
   | GameState
   | ChatLine
   | OpponentGone
+
+export type BroadcastCommunityOwner = {
+  id: string
+  name: string
+  title?: string
+  flair?: string
+  patron?: boolean
+}
+
+export type BroadcastTourInfo = {
+  format?: string
+  tc?: string
+  fideTC?: "standard" | "rapid" | "blitz"
+  timeZone?: string
+  location?: string
+  players?: string
+  website?: string
+  standings?: string
+  regulations?: string
+}
+
+export type BroadcastTour = {
+  id: string
+  name: string
+  slug: string
+  createdAt: number
+  dates?: number[]
+  info?: BroadcastTourInfo
+  tier?: number
+  image?: string
+  description?: string
+  teamTable?: boolean
+  showTeamScores?: boolean
+  url: string
+  communityOwner?: BroadcastCommunityOwner
+}
+
+export type BroadcastRoundInfo = {
+  id: string
+  name: string
+  slug: string
+  createdAt: number
+  rated?: boolean
+  ongoing?: boolean
+  startsAt?: number
+  startsAfterPrevious?: boolean
+  finishedAt?: number
+  url: string
+  delay?: number
+  customScoring?: {
+    white: {
+      win: number
+      draw: number
+    }
+    black: {
+      win: number
+      draw: number
+    }
+  }
+}
+
+export type BroadcastStudy = {
+  writeable?: boolean
+  features?: {
+    chat?: boolean
+    computer?: boolean
+    explorer?: boolean
+  }
+}
+
+export type BroadcastGamePlayer = {
+  name?: string
+  title?: string
+  rating?: number
+  fideId?: number
+  fed?: string
+  clock?: number
+}
+
+export type BroadcastGame = {
+  id: string
+  name: string
+  fen?: string
+  players?: BroadcastGamePlayer[]
+  lastMove?: string
+  check?: "+" | "#"
+  thinkTime?: number
+  status?: "*" | "1-0" | "0-1" | "½-½"
+}
+
+export type BroadcastGroupTour = {
+  id: string
+  name: string
+  active: boolean
+  live: boolean
+}
+
+export type BroadcastGroup = {
+  id: string
+  slug: string
+  name: string
+  tours: BroadcastGroupTour[]
+}
+
+export type BroadcastPhoto = {
+  small: string
+  medium: string
+  credit?: string
+}
+
+export type BroadcastPhotos = Record<string, BroadcastPhoto>
+
+export type BroadcastRound = {
+  round: BroadcastRoundInfo
+  tour: BroadcastTour
+  study: BroadcastStudy
+  games: BroadcastGame[]
+  group?: BroadcastGroup
+  isSubscribed?: boolean
+  photos: BroadcastPhotos
+}

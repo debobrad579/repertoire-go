@@ -30,7 +30,8 @@ function isResult(result: unknown): result is Result {
     result === "1-0" ||
     result === "0-1" ||
     result === "1/2-1/2" ||
-    result === "*"
+    result === "*" ||
+    result === "aborted"
   )
 }
 

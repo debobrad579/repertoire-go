@@ -4,20 +4,11 @@ const cache = new Map<string, unknown>()
 const pending = new Map<string, Promise<void>>()
 const errors = new Map<string, unknown>()
 
-export function useFetch(
-  url: string,
-  options?: RequestInit,
-): { data: unknown; refetch: () => void }
-export function useFetch<T = unknown>(
-  url: string,
-  options: RequestInit,
-  assert: (data: unknown) => asserts data is T,
-): { data: T; refetch: () => void }
 export function useFetch<T = unknown>(
   url: string,
   options?: RequestInit,
   assert?: (data: unknown) => asserts data is T,
-): { data: unknown; refetch: () => void } {
+): { data: T; refetch: () => void } {
   const [, rerender] = useState(0)
 
   const load = useCallback(() => {

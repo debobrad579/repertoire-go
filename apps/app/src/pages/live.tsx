@@ -222,6 +222,7 @@ function LiveGame({ gameID }: { gameID: string }) {
             />
           ),
         ]}
+        showBadge
       />
       <audio src="/sounds/notify.mp3" ref={audioRef} />
     </>

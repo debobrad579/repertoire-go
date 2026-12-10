@@ -11,6 +11,8 @@ import BotPage from "@/pages/bot"
 import GamesPage from "@/pages/games"
 import GamePage from "@/pages/game"
 import LichessLivePage from "@/pages/lichess/live"
+import LichessBroadcastTournamentPage from "@/pages/lichess/broadcast/tournament"
+import LichessBroadcastGamePage from "@/pages/lichess/broadcast/game"
 import { NotFound } from "@/components/errors/NotFound"
 import "./tailwind.css"
 import { ErrorBoundary } from "@/components/errors/ErrorBoundary"
@@ -29,6 +31,14 @@ function App() {
           <Route path="/games" element={<GamesPage />} />
           <Route path="/games/:gameID" element={<GamePage />} />
           <Route path="/lichess/live/:gameID" element={<LichessLivePage />} />
+          <Route
+            path="/lichess/broadcast/:broadcastID"
+            element={<LichessBroadcastTournamentPage />}
+          />
+          <Route
+            path="/lichess/broadcast/:roundID/:gameID"
+            element={<LichessBroadcastGamePage />}
+          />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
