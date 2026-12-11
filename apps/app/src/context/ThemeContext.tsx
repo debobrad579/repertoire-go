@@ -1,4 +1,4 @@
-import { useLocalStorage } from "@/hooks/useLocalStorage"
+import { useLocalStorage } from "@/hooks/useStorage"
 import { createContext, useContext, useEffect, type ReactNode } from "react"
 
 type Theme = "dark" | "light" | "system" | "onedark"

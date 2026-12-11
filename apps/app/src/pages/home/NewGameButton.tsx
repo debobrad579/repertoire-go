@@ -23,7 +23,7 @@ import { useLichessAccount } from "@/context/LichessContext"
 import { Switch } from "@chessgo/ui/switch"
 import { Input } from "@chessgo/ui/input"
 import { seekGame } from "../lichess/utils"
-import { useLocalStorage } from "@/hooks/useLocalStorage"
+import { useLocalStorage } from "@/hooks/useStorage"
 import { Spinner } from "@chessgo/ui/spinner"
 import { cn } from "@/lib/utils"
 

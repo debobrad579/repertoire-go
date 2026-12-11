@@ -19,7 +19,7 @@ import {
 import { Suspense, useState } from "react"
 import { Link } from "react-router"
 import { API_BASE, WWW_BASE } from "@/lib/api"
-import { SettingsButton } from "./SettingsButton"
+import { SettingsButton } from "./settings/SettingsButton"
 
 function handleLogout() {
   fetch(`${API_BASE}/tokens`, {

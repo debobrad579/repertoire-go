@@ -9,6 +9,7 @@ import { useLayoutEffect, useRef, useState } from "react"
 import { useUser } from "@/context/UserContext"
 import { useChessGameContext } from "./ChessGameContext"
 import { Toolbar } from "./Toolbar"
+import { useEventListener } from "@/hooks/useEventListener"
 
 export function MobileGameView() {
   const user = useUser()
@@ -27,6 +28,10 @@ export function MobileGameView() {
 
   const [flipBoard, setFlipBoard] = useState(user.id === black.id)
   const listScrollAreaRef = useRef<HTMLDivElement>(null)
+
+  useEventListener("keydown", (e: KeyboardEvent) => {
+    if (e.key.toLowerCase() === "f") setFlipBoard((prev) => !prev)
+  })
 
   const outerRef = useRef<HTMLDivElement>(null)
   const columnRef = useRef<HTMLDivElement>(null)

@@ -1,4 +1,4 @@
-import { useLocalStorage } from "@/hooks/useLocalStorage"
+import { useLocalStorage } from "@/hooks/useStorage"
 import { createContext, useContext, type ReactNode } from "react"
 
 type SettingsContextType = {

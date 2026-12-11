@@ -17,9 +17,10 @@ import { NavigationButtons } from "./NavigationButtons"
 import { useUser } from "@/context/UserContext"
 import { useChessGameContext } from "./ChessGameContext"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@chessgo/ui/tabs"
-import { useLocalStorage } from "@/hooks/useLocalStorage"
+import { useSessionStorage } from "@/hooks/useStorage"
 import { Textarea } from "@chessgo/ui/textarea"
 import { Toolbar } from "./Toolbar"
+import { useEventListener } from "@/hooks/useEventListener"
 
 export function DesktopGameView() {
   const user = useUser()
@@ -41,7 +42,7 @@ export function DesktopGameView() {
   const [message, setMessage] = useState("")
   const [flipBoard, setFlipBoard] = useState(user.id === black.id)
   const tableScrollAreaRef = useRef<HTMLDivElement>(null)
-  const [tab, setTab] = useLocalStorage("game-tab", "moves")
+  const [tab, setTab] = useSessionStorage("game-tab", "moves")
   const [read, setRead] = useState(false)
 
   const chatString =
@@ -59,6 +60,10 @@ export function DesktopGameView() {
   useEffect(() => {
     if (chat != null && tab === "chat") setRead(true)
   }, [tab])
+
+  useEventListener("keydown", (e: KeyboardEvent) => {
+    if (e.key.toLowerCase() === "f") setFlipBoard((prev) => !prev)
+  })
 
   return (
     <div className="flex h-full min-h-0 gap-2">
