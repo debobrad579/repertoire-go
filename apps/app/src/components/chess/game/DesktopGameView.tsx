@@ -62,7 +62,11 @@ export function DesktopGameView() {
   }, [tab])
 
   useEventListener("keydown", (e: KeyboardEvent) => {
-    if (e.key.toLowerCase() === "f") setFlipBoard((prev) => !prev)
+    if (
+      e.key.toLowerCase() === "f" &&
+      document.activeElement?.tagName !== "TEXTAREA"
+    )
+      setFlipBoard((prev) => !prev)
   })
 
   return (

@@ -30,7 +30,11 @@ export function MobileGameView() {
   const listScrollAreaRef = useRef<HTMLDivElement>(null)
 
   useEventListener("keydown", (e: KeyboardEvent) => {
-    if (e.key.toLowerCase() === "f") setFlipBoard((prev) => !prev)
+    if (
+      e.key.toLowerCase() === "f" &&
+      document.activeElement?.tagName !== "TEXTAREA"
+    )
+      setFlipBoard((prev) => !prev)
   })
 
   const outerRef = useRef<HTMLDivElement>(null)
