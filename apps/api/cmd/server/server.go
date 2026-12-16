@@ -37,6 +37,7 @@ func startServer(cfg *handlers.Config, port int, appOrigin, wwwOrigin string) er
 	mux.Handle("GET /metrics", promhttp.Handler())
 
 	handler := middleware.Wrap(mux,
+		middleware.SetResponseHeader("X-Content-Type-Options", "nosniff"),
 		middleware.CORS(appOrigin, wwwOrigin),
 		middleware.Auth(cfg),
 		middleware.RequestLogger(cfg.Logger),
