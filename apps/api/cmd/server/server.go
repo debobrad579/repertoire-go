@@ -40,6 +40,7 @@ func startServer(cfg *handlers.Config, port int, appOrigin, wwwOrigin string) er
 		middleware.SetResponseHeader("X-Content-Type-Options", "nosniff"),
 		middleware.CORS(appOrigin, wwwOrigin),
 		middleware.Auth(cfg),
+		middleware.RecoverPanics,
 		middleware.RequestLogger(cfg.Logger),
 	)
 
